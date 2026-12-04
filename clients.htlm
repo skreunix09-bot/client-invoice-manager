@@ -1,0 +1,16 @@
+<!doctype htlm>
+<htlm lang= "en">
+<head>
+    <meta charset="UTF-8">
+    <title>Clients</title>
+</head>
+<body>
+    <h1>Add a client</h1>
+    <form>
+       <input placeholder="Name">
+       <input placeholder="phone">
+       <input placeholder="email">
+       <button>Add</button>
+    <form>
+</body>
+</htlm>
