@@ -17,19 +17,31 @@
 <script>
     const form= document.getElementById("clients-form);
     const list= document.getElementById("clients-list");
+    let clients = JSON.parse(localStorage.getItem("clients")) || [];
+
+    function showCLients(){
+        list.innerHTML="";
+        clients.forEach(function (client) {
+            const item = document.createElement("li");
+            item.textContent = client.name + " - " + client.phone + " - " + client.email;
+            list.appendChild(item);
+        });
+    }
     
     form.addEventListener("submit", function (event) {
         event.preventDefault();
-        const name = document.getElementById("name").value;
-        const phone= document.getElementById("phone").value;
-        const email= document.getElementById("email").value;
-
-        const item=document.createElement("li");
-        item.textContent = name + "-" + phone + "-" + email;
-        list.appendChild(item);
-
+        const client = {
+          name : document.getElementById("name").value;
+          phone : document.getElementById("phone").value;
+          email : document.getElementById("email").value
+        };
+        clients.push(client);
+        localStorage.setItem("clients", JSON.stringify(clients));
+        showClients();
         form.reset();
     });
-</scipt>
-    </body>
-    </html>.
+
+</script>
+</body> 
+</html>
+    
