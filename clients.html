@@ -8,7 +8,7 @@
     <h1>Add a client</h1>
     
        <form id="clients-form">
-       <input id="name" placeholder="Name">
+       <input id="name" placeholder="Name" required>
        <input id="phone" placeholder="phone">
        <input id="email" placeholder="email">
        <button>Add</button>
@@ -17,17 +17,59 @@
 <script>
     const form= document.getElementById("clients-form");
     const list= document.getElementById("clients-list");
+    const list = document.getElementById("submit-btn);
+                                         
+     // Load saved clients from the browser (or start with an empty list)                                    
     let clients = JSON.parse(localStorage.getItem("clients")) || [];
+    
+    // used to know whether we are adding a new client or editing an existing one
+    let editIndex = null;
 
+    // save the clients list in the browser 
     function showClients(){
-        list.innerHTML="";
+        localStorage.setItem("clients, Json.stringify( clients));
+    }
+    // go back to "add"
+    function resetForm() {
+        editIndex = null;
+        submitBtn.textContent= "Add";
+        form.reset()
+    }
+    // display all cliients on the page 
+    function showClients() {
+         list.innerHTML="";
         clients.forEach(function (client) {
             const item = document.createElement("li");
             item.textContent = client.name + " - " + client.phone + " - " + client.email;
-            list.appendChild(item);
+
+     // Edit button: fills the form with the client's information
+            const editBtn = document.createElement("button");
+            editBtn.textContent = "Edit";
+            editBtn.onclick = function () {
+                document.getElementById("name").value = client.name;
+                document.getElementById("phone").value = client.phone;
+                document.getElementById("email").value = client.email;
+                editIndex = index;
+                submitBtn.textContent = "Update";
+        };
+
+        
+     // Delete button: removes the client from the list
+            const deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+            deleteBtn.onclick = function () {
+                clients.splice(index, 1);
+                saveClients();
+                resetForm(); // avoids editing the wrong client after a deletion
+                showClients();
+         };
+         item.appendChild(editBtn);
+         item.appendChild(deleteBtn);
+         list.appendChild(item);
         });
     }
     
+    // When the form is submitted       
     form.addEventListener("submit", function (event) {
         event.preventDefault();
         const client = {
@@ -35,12 +77,21 @@
           phone : document.getElementById("phone").value,
           email : document.getElementById("email").value
         };
-        clients.push(client);
-        localStorage.setItem("clients", JSON.stringify(clients));
+         if (editIndex !== null) {
+            // Update the existing client
+            clients[editIndex] = client;
+        } else {
+            // Add a new client
+            clients.push(client);
+        }
+        
+        saveClients();
         showClients();
-        form.reset();
+        resetForm();
     });
     
+    
+    // Show the saved clients when the page loads
     showClients();
 
 </script>
