@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Invoices</title>
+</head>
+<body>
+    <h1>Create an invoice</h1>
+
+    <form id="invoice-form">
+        <select id="client" required></select>
+        <input id="product" placeholder="Product" required>
+        <input id="price" type="number" placeholder="Price" required>
+        <input id="quantity" type="number" placeholder="Quantity" required>
+        <button>Create invoice</button>
+    </form>
+    <ul id="invoice-list"></ul>
+
+<script>
+    const form = document.getElementById("invoice-form");
+    const clientSelect = document.getElementById("client");
+    const list = document.getElementById("invoice-list");
+
+    // Read the clients saved by the other page
+    const clients = JSON.parse(localStorage.getItem("clients")) || [];
+    let invoices = JSON.parse(localStorage.getItem("managerInvoices")) || [];
+
+    // Fill the dropdown with the clients' names
+    clients.forEach(function (client) {
+        const option = document.createElement("option");
+        option.textContent = client.name;
+        clientSelect.appendChild(option);
+    });
+
+    // Display all invoices
+    function showInvoices() {
+        list.innerHTML = "";
+        invoices.forEach(function (invoice) {
+            const item = document.createElement("li");
+            item.textContent = invoice.client + " - " + invoice.product + " - " +
+                invoice.quantity + " x " + invoice.price + " = " + invoice.total;
+            list.appendChild(item);
+        });
+    }
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const price = parseFloat(document.getElementById("price").value);
+        const quantity = parseInt(document.getElementById("quantity").value);
+
+        const invoice = {
+            client: clientSelect.value,
+            product: document.getElementById("product").value,
+            price: price,
+            quantity: quantity,
+            total: price * quantity,
+            paid: false
+        };
+
+        invoices.push(invoice);
+        localStorage.setItem("managerInvoices", JSON.stringify(invoices));
+        showInvoices();
+        form.reset();
+    });
+
+    showInvoices();
+</script>
+</body>
+</html>
