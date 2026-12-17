@@ -26,11 +26,11 @@
     let invoices = JSON.parse(localStorage.getItem("managerInvoices")) || [];
 
     // Fill the dropdown with the clients' names
-    clients.forEach(function (client) {
-        const option = document.createElement("option");
-        option.textContent = client.name;
-        clientSelect.appendChild(option);
-    });
+clients.forEach(function (client) {
+    const option = document.createElement("option");
+    option.textContent = client.name;
+    clientSelect.appendChild(option);
+});
     
      // Display all invoices
 function showInvoices() {
