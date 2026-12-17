@@ -31,16 +31,31 @@
         option.textContent = client.name;
         clientSelect.appendChild(option);
     });
+    
+     // Display all invoices
+function showInvoices() {
+    list.innerHTML = "";
+    invoices.forEach(function (invoice) {
+        const item = document.createElement("li");
+        const status = invoice.paid ? "Paid ✅" : "Unpaid ❌";
+        item.textContent = invoice.client + " - " + invoice.product + " - " +
+            invoice.quantity + " x " + invoice.price + " = " + invoice.total +
+            " - " + status + " ";
 
-    // Display all invoices
-    function showInvoices() {
-        list.innerHTML = "";
-        invoices.forEach(function (invoice) {
-            const item = document.createElement("li");
-            item.textContent = invoice.client + " - " + invoice.product + " - " +
-                invoice.quantity + " x " + invoice.price + " = " + invoice.total;
-            list.appendChild(item);
-        });
+        // Button to change the status
+        const statusBtn = document.createElement("button");
+        statusBtn.textContent = invoice.paid ? "Mark as unpaid" : "Mark as paid";
+        statusBtn.onclick = function () {
+            invoice.paid = !invoice.paid;
+            localStorage.setItem("managerInvoices", JSON.stringify(invoices));
+            showInvoices();
+        };
+
+        item.appendChild(statusBtn);
+        list.appendChild(item);
+    });
+}
+    
     }
 
     form.addEventListener("submit", function (event) {
